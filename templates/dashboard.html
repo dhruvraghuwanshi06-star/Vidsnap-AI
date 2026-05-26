@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Vidsnap AI Studio — Manage your AI-generated video reels, edit transcripts, and apply brand kits.">
+    <title>Vidsnap Studio — Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}?v=7">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}?v=7">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- ═══ Sidebar ═══ -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-bolt brand-icon"></i>
+                <span>Vidsnap.ai</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i class="fa-solid fa-layer-group"></i> Projects
+                </a>
+                <a href="#" class="nav-item" onclick="alert('Select a Reel card to use AI Tools'); return false;">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> AI Tools
+                </a>
+                <a href="#" class="nav-item" onclick="alert('Select a Reel card to apply Brand Kit'); return false;">
+                    <i class="fa-solid fa-closed-captioning"></i> Brand Kit
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="/" class="nav-item">
+                    <i class="fa-solid fa-arrow-left"></i> Home
+                </a>
+            </div>
+        </aside>
+
+        <!-- ═══ Main Content ═══ -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>My Projects</h2>
+                <a href="/generate" class="btn-new-project">
+                    <i class="fa-solid fa-plus"></i> New Project
+                </a>
+            </header>
+
+            <!-- Project Grid -->
+            <div class="project-grid" id="project-list">
+                <div class="empty-state">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <p>No projects initialized.</p>
+                    <a href="/generate" class="empty-state-cta">
+                        <i class="fa-solid fa-plus"></i> Create Your First Reel
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <!-- ═══ Transcript Editor Modal ═══ -->
+        <div id="transcript-modal" class="modal-overlay">
+            <div class="modal-card modal-wide">
+                <div class="modal-header">
+                    <h3><i class="fa-solid fa-closed-captioning"></i> Caption Editor</h3>
+                    <button class="modal-close close-modal">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <p class="modal-subtitle">Edit your SRT captions below. Each block has a number, timestamp, and text.
+                    After editing, click <strong>Save</strong> then use <strong>Burn Captions</strong> to apply them to
+                    the video.</p>
+                <textarea id="srt-editor" class="modal-textarea" placeholder="SRT transcript content..."></textarea>
+                <div class="modal-actions">
+                    <button id="cancel-srt" class="btn-modal-secondary">Cancel</button>
+                    <button id="save-srt" class="btn-modal-secondary">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Changes
+                    </button>
+                    <button id="burn-captions" class="btn-modal-gradient">
+                        <i class="fa-solid fa-fire"></i> Burn Captions into Video
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ Brand Kit Modal ═══ -->
+        <div id="brand-kit-modal" class="modal-overlay">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Apply Brand Kit</h3>
+                    <button class="modal-close close-modal">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <p class="modal-subtitle">Customize captions and add your branding. This will render a new video with
+                    your settings burned in.</p>
+
+                <div class="brand-kit-form">
+                    <div class="form-group">
+                        <label>Caption Style (Animation)</label>
+                        <select id="brand-caption-style" class="form-select" onchange="toggleClassicOptions()">
+                            <option value="standard">Classic Static Text</option>
+                            <optgroup label="AI Edit Styles">
+                                <option value="volt">Volt (Neon Glow)</option>
+                                <option value="velocity">Velocity (Fast Pop)</option>
+                                <option value="impact">Impact II (Bouncy)</option>
+                            </optgroup>
+                            <optgroup label="Caption Only Styles">
+                                <option value="hormozi">Hormozi (Thick Outline Pop)</option>
+                                <option value="mrbeast">MrBeast (Dynamic Fast Colors)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Caption Position</label>
+                        <select id="brand-caption-pos" class="form-select">
+                            <option value="top">Top</option>
+                            <option value="center" selected>Center</option>
+                            <option value="bottom">Bottom</option>
+                        </select>
+                    </div>
+                    <div class="form-group classic-only">
+                        <label>Caption Font (Classic Only)</label>
+                        <select id="brand-font" class="form-select">
+                            <option value="Arial">Arial (Clean)</option>
+                            <option value="Impact">Impact (Viral)</option>
+                        </select>
+                    </div>
+                    <div class="form-group classic-only">
+                        <label>Caption Color (Classic Only)</label>
+                        <div class="color-picker-row">
+                            <input type="color" id="brand-color-picker" value="#FFFFFF" class="form-color-picker">
+                            <input type="text" id="brand-color-text" value="#FFFFFF" class="form-input-mono">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Watermark (Optional)</label>
+                        <input type="text" id="brand-watermark" placeholder="@vidsnap.ai" class="form-input">
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button id="cancel-brand" class="btn-modal-secondary">Cancel</button>
+                    <button id="apply-brand" class="btn-modal-gradient">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Render Branded Video
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}?v=7"></script>
+    <script>
+        function toggleClassicOptions() {
+            const style = document.getElementById('brand-caption-style').value;
+            const classicElements = document.querySelectorAll('.classic-only');
+            classicElements.forEach(el => {
+                el.style.display = (style === 'standard') ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+
+</html>

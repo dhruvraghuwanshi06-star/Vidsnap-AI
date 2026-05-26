@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Vidsnap AI — Transform long-form videos into viral short-form reels with AI-powered cropping, captions, and smart editing.">
+    <title>Vidsnap AI — Turn Videos into Viral Reels</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}?v=10">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+
+    <!-- ═══ Navigation ═══ -->
+    <nav class="navbar" id="main-nav">
+        <div class="nav-brand">VIDSNAP<span class="brand-dot">.</span>AI</div>
+        <div class="nav-group">
+            <a href="#features" class="nav-link">Features</a>
+            {% if session.get('authenticated') %}
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/generate" class="nav-link nav-link--cta">Studio</a>
+                <a href="/logout" class="nav-link" title="Sign out" style="font-size:0.8rem; opacity:0.7;">
+                    {% if session.get('user_picture') %}
+                        <img src="{{ session.user_picture }}" alt="" style="width:28px;height:28px;border-radius:50%;vertical-align:middle;margin-right:4px;">
+                    {% endif %}
+                    Logout
+                </a>
+            {% else %}
+                <a href="/login" class="nav-link nav-link--cta">Sign In</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- ═══ Canvas Background ═══ -->
+    <div id="canvas-container">
+        <canvas id="hero-canvas"></canvas>
+    </div>
+
+    <!-- ═══ Scrollytelling Sections ═══ -->
+    <div class="scroll-container">
+
+        <!-- HERO INTRO -->
+        <div class="scroll-section hero-intro-section">
+            <div class="hero-intro">
+                <span class="hero-badge animate-fade-up">
+                    <i class="fa-solid fa-sparkles"></i> AI-Powered Video Engine
+                </span>
+                <h1 class="hero-title animate-fade-up">
+                    Turn Videos into<br>
+                    <span class="hero-gradient-text">Viral Reels</span>
+                </h1>
+                <p class="hero-description animate-fade-up">
+                    Automatically crop, add captions, and transform<br class="hide-mobile">
+                    your long-form content into scroll-stopping shorts.
+                </p>
+                <div class="hero-actions animate-fade-up">
+                    <a href="/login" class="btn-primary-landing">
+                        <i class="fa-solid fa-bolt"></i> Create Your Reel
+                    </a>
+                    <a href="#features" class="btn-outline-landing">
+                        Learn More <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 1: SOURCE -->
+        <div class="scroll-section">
+            <div class="content-wrapper">
+                <div class="text-block">
+                    <span class="label-text">01. Source</span>
+                    <h2 class="display-text">Raw<br>Footage.</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPACER for animation -->
+        <div class="scroll-section"></div>
+        <div class="scroll-section"></div>
+
+        <!-- SECTION 2: RESULT -->
+        <div class="scroll-section">
+            <div class="content-wrapper">
+                <div class="text-block-right">
+                    <span class="label-text">02. Result</span>
+                    <h2 class="display-text">Viral<br>Reels.</h2>
+                    <br>
+                    <a href="/generate" class="btn-primary-landing">Create Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ Features Section ═══ -->
+        <section class="features-section" id="features">
+            <div class="features-container">
+                <div class="features-header">
+                    <span class="label-text">What We Do</span>
+                    <h2 class="features-title">Powered by Intelligence</h2>
+                    <p class="features-subtitle">Three AI modules working together to create scroll-stopping content.
+                    </p>
+                </div>
+
+                <div class="features-grid stagger-children">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-crop-simple"></i>
+                        </div>
+                        <h3>Smart Crop</h3>
+                        <p>Face-tracking AI automatically reframes your 16:9 footage into perfect 9:16 vertical reels.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-closed-captioning"></i>
+                        </div>
+                        <h3>AI Captions</h3>
+                        <p>Whisper-powered transcription generates perfectly-timed, stylable subtitles automatically.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3>Brand Kit</h3>
+                        <p>Apply custom fonts, colors, and watermarks to match your brand identity in one click.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ Footer ═══ -->
+        <footer class="landing-footer">
+            <div class="footer-inner">
+                <div class="footer-brand">&copy; 2026 Vidsnap AI</div>
+                <div class="footer-links">
+                    <a href="/login">Get Started</a>
+                    <a href="/login">Dashboard</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ═══ Preloader ═══ -->
+    <div id="loader" class="preloader">
+        <div class="preloader-content">
+            <div class="preloader-spinner"></div>
+            <span>LOADING ASSETS <span id="load-percent">0%</span></span>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/landing.js') }}?v=10"></script>
+</body>
+
+</html>

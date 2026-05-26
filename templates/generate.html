@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Upload your video and let Vidsnap AI generate scroll-stopping vertical reels with smart cropping and captions.">
+    <title>Create New Reel — Vidsnap AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/generate.css') }}?v=7">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <a href="/dashboard" class="back-link" id="back-to-dashboard">
+        <i class="fa-solid fa-arrow-left"></i> Dashboard
+    </a>
+
+    <div class="upload-card">
+        <div class="card-glow"></div>
+        <h1>Create New Reel</h1>
+        <p class="subtitle">AI-Powered Viral Engine</p>
+
+        <form action="/upload" method="post" enctype="multipart/form-data" id="upload-form">
+
+            <!-- Upload Zone -->
+            <div class="file-zone" id="drop-zone" onclick="document.getElementById('file').click()">
+                <div class="zone-content" id="zone-content">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <p class="zone-title">Click or Drop to Upload</p>
+                    <p class="zone-hint">MP4, MOV — Max 500MB</p>
+                </div>
+                <input type="file" name="file" id="file" required style="display: none;">
+            </div>
+
+            <!-- Toggles -->
+            <div class="toggle-row">
+                <span><i class="fa-solid fa-closed-captioning"></i> AI Captions</span>
+                <label class="switch">
+                    <input type="checkbox" name="captions" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="toggle-row">
+                <span><i class="fa-solid fa-crop-simple"></i> Smart Crop (9:16)</span>
+                <label class="switch">
+                    <input type="checkbox" name="crop" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <!-- Brand Kit / Style Engine -->
+            <div class="brand-kit-panel section-box"
+                style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 20px;">
+                <h3 style="margin-top: 0; margin-bottom: 15px; font-size: 1rem;"><i
+                        class="fa-solid fa-wand-magic-sparkles"></i> AI Style Tracker</h3>
+
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label style="display:block; margin-bottom: 5px; font-size: 0.85rem; color: #aaa;">Caption
+                        Style</label>
+                    <select name="captionStyle" id="brand-caption-style" class="form-select"
+                        onchange="toggleClassicOptions()"
+                        style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #333; background: #1a1a1a; color: white;">
+                        <option value="standard">Classic Static Text</option>
+                        <optgroup label="AI Edit Styles">
+                            <option value="volt">Volt (Neon Glow)</option>
+                            <option value="velocity">Velocity (Fast Pop)</option>
+                            <option value="impact">Impact II (Bouncy)</option>
+                        </optgroup>
+                        <optgroup label="Caption Only Styles">
+                            <option value="hormozi">Hormozi (Thick Outline Pop)</option>
+                            <option value="mrbeast">MrBeast (Dynamic Fast Colors)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label style="display:block; margin-bottom: 5px; font-size: 0.85rem; color: #aaa;">Caption
+                        Position</label>
+                    <select name="captionPosition" class="form-select"
+                        style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #333; background: #1a1a1a; color: white;">
+                        <option value="top">Top</option>
+                        <option value="center" selected>Center</option>
+                        <option value="bottom">Bottom</option>
+                    </select>
+                </div>
+
+                <div class="form-group classic-only" style="margin-bottom: 12px;">
+                    <label style="display:block; margin-bottom: 5px; font-size: 0.85rem; color: #aaa;">Font Family
+                        (Classic Only)</label>
+                    <select name="font" class="form-select"
+                        style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #333; background: #1a1a1a; color: white;">
+                        <option value="Arial">Arial (Clean)</option>
+                        <option value="Impact">Impact (Viral)</option>
+                    </select>
+                </div>
+
+                <div class="form-group classic-only" style="margin-bottom: 12px;">
+                    <label style="display:block; margin-bottom: 5px; font-size: 0.85rem; color: #aaa;">Brand Color
+                        (Classic Only)</label>
+                    <div style="display:flex; gap: 10px; align-items: center;">
+                        <input type="color" id="brand-color-picker" value="#FFFFFF"
+                            style="height: 38px; border: none; background: transparent; cursor: pointer;">
+                        <input type="text" name="color" id="brand-color-text" value="#FFFFFF"
+                            style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #333; background: #1a1a1a; color: white;"
+                            readonly>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="display:block; margin-bottom: 5px; font-size: 0.85rem; color: #aaa;">Watermark
+                        (Optional)</label>
+                    <input type="text" name="watermark" placeholder="@vidsnap.ai"
+                        style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #333; background: #1a1a1a; color: white;">
+                </div>
+            </div>
+
+            <button type="submit" class="btn-generate" id="generate-btn">
+                <i class="fa-solid fa-bolt"></i> Generate Viral Reel
+            </button>
+
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/generate.js') }}?v=4"></script>
+    <script>
+        function toggleClassicOptions() {
+            const style = document.getElementById('brand-caption-style').value;
+            const classicElements = document.querySelectorAll('.classic-only');
+            classicElements.forEach(el => {
+                el.style.display = (style === 'standard') ? 'block' : 'none';
+            });
+        }
+        // Sync color picker with text
+        document.getElementById('brand-color-picker').addEventListener('input', e => {
+            document.getElementById('brand-color-text').value = e.target.value.toUpperCase();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,11 @@
+flask
+werkzeug
+librosa
+scenedetect[opencv]
+ffmpeg-python
+numpy
+faster-whisper
+soundfile
+opencv-python
+gunicorn
+mediapipe

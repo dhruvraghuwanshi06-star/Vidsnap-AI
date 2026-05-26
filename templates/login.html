@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in to Vidsnap AI — AI-powered video editing studio.">
+    <title>Sign In — Vidsnap AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background gradient */
+        .auth-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(0, 212, 255, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(127, 0, 255, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 60% 80%, rgba(255, 0, 127, 0.05) 0%, transparent 60%);
+            animation: bgShift 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgShift {
+            0% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        .auth-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 420px;
+            padding: 0 20px;
+            animation: fadeInUp 0.6s var(--ease-out) both;
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 48px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .auth-logo .brand {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .auth-logo .brand-dot {
+            color: var(--accent-cyan);
+            text-shadow: var(--glow-cyan);
+        }
+
+        .auth-logo p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        /* Divider */
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 24px 0;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--glass-border);
+        }
+
+        /* Google Button */
+        .btn-google {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 14px 20px;
+            background: white;
+            color: #333;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-google:hover {
+            background: #f1f1f1;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-google img {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Password Form */
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 14px 16px 14px 44px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-full);
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all var(--transition-fast);
+        }
+
+        .auth-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .auth-input:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .btn-password {
+            width: 100%;
+            padding: 14px 20px;
+            background: var(--gradient-brand);
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-password:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow-cyan);
+        }
+
+        /* Error message */
+        .auth-error {
+            display: none;
+            padding: 10px 16px;
+            background: rgba(255, 60, 60, 0.1);
+            border: 1px solid rgba(255, 60, 60, 0.3);
+            border-radius: var(--radius-sm);
+            color: #ff6b6b;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: 4px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .auth-error.visible {
+            display: block;
+        }
+
+        /* Footer hint */
+        .auth-footer {
+            text-align: center;
+            margin-top: 24px;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+        }
+
+        .auth-footer a {
+            color: var(--accent-cyan);
+            transition: color var(--transition-fast);
+        }
+
+        .auth-footer a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 36px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-bg"></div>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-logo">
+                <div class="brand">VIDSNAP<span class="brand-dot">.</span>AI</div>
+                <p>Sign in to your studio</p>
+            </div>
+
+            <!-- Google OAuth (only shown if configured) -->
+            {% if google_enabled %}
+            <a href="/auth/google" class="btn-google" id="google-btn">
+                <svg width="20" height="20" viewBox="0 0 48 48">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                </svg>
+                Continue with Google
+            </a>
+            <div class="auth-divider">or use access code</div>
+            {% endif %}
+
+            <!-- Password Gate -->
+            <form class="auth-form" id="password-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-key"></i>
+                    <input type="password" class="auth-input" id="access-code"
+                           placeholder="Enter access code" autocomplete="off" required>
+                </div>
+                <button type="submit" class="btn-password">
+                    <i class="fa-solid fa-arrow-right"></i> Access Studio
+                </button>
+                <div class="auth-error" id="error-msg">Invalid access code. Try again.</div>
+            </form>
+
+            <div class="auth-footer">
+                <a href="/">← Back to home</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Password gate
+        document.getElementById('password-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const code = document.getElementById('access-code').value;
+            const errorEl = document.getElementById('error-msg');
+            errorEl.classList.remove('visible');
+
+            try {
+                const res = await fetch('/auth/password', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({password: code})
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    window.location.href = data.redirect || '/generate';
+                } else {
+                    errorEl.textContent = data.error || 'Invalid access code.';
+                    errorEl.classList.add('visible');
+                    document.getElementById('access-code').value = '';
+                    document.getElementById('access-code').focus();
+                }
+            } catch(err) {
+                errorEl.textContent = 'Connection error. Try again.';
+                errorEl.classList.add('visible');
+            }
+        });
+
+        // Show error from URL params (e.g., OAuth failure)
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('error')) {
+            const errorEl = document.getElementById('error-msg');
+            errorEl.textContent = decodeURIComponent(params.get('error'));
+            errorEl.classList.add('visible');
+        }
+    </script>
+</body>
+
+</html>

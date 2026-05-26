@@ -1,0 +1,93 @@
+/* SWISS DARK THEME - 2025 */
+:root {
+    /* Absolute Monochrome */
+    --bg-black: #050505;
+    --text-white: #ffffff;
+    --text-grey: #888888;
+
+    /* Functional Accent (Only for interactions) */
+    --accent-blue: #2E5CFF;
+
+    /* Typography */
+    --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background-color: var(--bg-black);
+    color: var(--text-white);
+    font-family: var(--font-stack);
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Reset */
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+    font-weight: 400;
+    /* Regular weight for Swiss feel */
+    letter-spacing: -0.04em;
+    /* Tight tracking */
+}
+
+/* Button Reset */
+button,
+.btn {
+    appearance: none;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: var(--font-stack);
+}
+
+/* UTILITIES */
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+    padding: 0 40px;
+}
+
+.card-panel {
+    background: var(--bg-black);
+    border: 1px solid #333;
+    padding: 24px;
+    /* Sharp corners or micro-radius */
+    border-radius: 4px;
+}
+
+.input-field {
+    background: #111;
+    border: 1px solid #333;
+    color: white;
+    padding: 12px 16px;
+    width: 100%;
+    font-family: var(--font-stack);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-field:focus {
+    border-color: var(--accent-blue);
+}
+
+.btn-primary {
+    background: white;
+    color: black;
+    padding: 12px 24px;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+}
+
+.btn-primary:hover {
+    background: #ddd;
+}

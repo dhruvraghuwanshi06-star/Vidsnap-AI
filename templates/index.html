@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vidsnap AI - Viral Reels Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <header class="glass-header">
+        <div class="logo">
+            <i class="fa-solid fa-bolt gradient-text"></i> Vidsnap AI
+        </div>
+        <nav>
+            <a href="#" class="active">Converter</a>
+            <a href="#">Pricing</a>
+            <a href="#">Login</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Turn Videos into <span class="gradient-text">Viral Reels</span></h1>
+            <p>Automatically crop, caption, and edit your long-form videos into 9:16 vertical shorts using AI.</p>
+        </section>
+
+        <section class="upload-container" id="upload-zone">
+            <div class="glass-card upload-box">
+                <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                <h3>Drag & Drop Video Here</h3>
+                <p>or click to browse (MP4, MOV)</p>
+                <input type="file" id="file-input" accept="video/*" hidden>
+                <button class="btn-primary" onclick="document.getElementById('file-input').click()">Select Video</button>
+            </div>
+            <div class="info-badges">
+                <span class="badge"><i class="fa-solid fa-check"></i> Free processing</span>
+                <span class="badge"><i class="fa-solid fa-check"></i> No watermark</span>
+                <span class="badge"><i class="fa-solid fa-check"></i> AI Powered</span>
+            </div>
+        </section>
+
+        <!-- Progress Section (Hidden initially) -->
+        <section class="progress-container hidden" id="progress-section">
+            <div class="glass-card status-box">
+                <h3>Processing your video...</h3>
+                <p id="status-message">Uploading...</p>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                </div>
+                <div class="loader-animation">
+                    <div class="pulse"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section (Hidden initially) -->
+        <section class="results-container hidden" id="results-section">
+            <h2>Your Reels are Ready! 🚀</h2>
+            <div class="reels-grid" id="reels-grid">
+                <!-- Reels will be injected here via JS -->
+            </div>
+            <button class="btn-secondary" onclick="resetApp()">Convert Another</button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Vidsnap AI. Powered by Python & Magic.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

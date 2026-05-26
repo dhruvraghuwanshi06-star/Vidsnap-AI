@@ -6,6 +6,10 @@ import traceback
 import functools
 from flask import Flask, render_template, request, jsonify, send_from_directory, session, redirect, url_for
 from werkzeug.utils import secure_filename
+from dotenv import load_dotenv
+
+# Load .env file (gitignored — keeps secrets out of source control)
+load_dotenv()
 
 # ═══════════════════════════════════════════════════════
 #  Configuration

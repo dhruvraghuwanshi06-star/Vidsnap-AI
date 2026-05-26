@@ -1,5 +1,7 @@
 flask
 werkzeug
+python-dotenv
+authlib
 librosa
 scenedetect[opencv]
 ffmpeg-python
